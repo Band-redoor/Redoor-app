@@ -3,13 +3,11 @@ on:
   push:
     branches: [main]
     paths: [events.js]
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: redoor-push-${{ github.event_name }}
+  group: redoor-push
   cancel-in-progress: false
 jobs:
   notify:
@@ -26,4 +24,4 @@ jobs:
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           BEFORE: ${{ github.event.before }}
-          MODE: ${{ github.event_name == 'push' && 'updates' || github.event_name == 'workflow_dispatch' && 'check' || 'tickets' }}
+          MODE: ${{ github.event_name == 'push' && 'updates' || 'reconcile' }}
