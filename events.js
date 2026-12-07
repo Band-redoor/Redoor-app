@@ -430,4 +430,5 @@ const REDOOR_EVENTS = [
   time: "추후공개",
   location: "킨텍스"
 },
+  {date:"2026-12-31",type:"LIVE",title:"[테스트] 자동 예약 확인용 일정",time:"19:00",ticketOpen:"2026. 12. 07. (월) 19:54",location:"테스트용 · 실제 공연 아님"},
 ];
