@@ -359,6 +359,8 @@ a {
   transform: translateX(-50%);
   }
 
+}
+
 @media (prefers-reduced-motion: reduce) {
   .profile-intro {
     transition: none;
@@ -368,3 +370,5 @@ a {
 /* Reveal the photo and logo together only after both are decoded. */
 .profile-intro:not(.is-ready) .intro-image, .profile-intro:not(.is-ready) > p { visibility: hidden; }
 .profile-intro.is-hidden:not(.is-ready) { transition: none; }
+
+.profile-intro{background:#111;color:#fff}.profile-intro:not(.is-ready){visibility:hidden;opacity:0;transition:none}.profile-intro.is-ready:not(.is-hidden){visibility:visible;opacity:1;transition:none}.profile-intro.is-hidden{pointer-events:none}.intro-image{max-height:80dvh}.intro-image .intro-photo{max-height:80dvh;object-fit:contain}
