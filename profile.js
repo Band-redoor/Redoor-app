@@ -20,7 +20,23 @@ try {
 if (profileIntro && (hasSeenIntro || skipIntroFromNavigation)) {
   profileIntro.classList.add("is-hidden");
 } else if (profileIntro) {
-  window.setTimeout(hideProfileIntro, 3000);
+  const images = [...profileIntro.querySelectorAll(".intro-image img")];
+  let timeout;
+  const ready = Promise.all(images.map(async img => {
+    if (img.decode) await img.decode();
+    else if (!img.complete) await new Promise((resolve, reject) => {
+      img.addEventListener("load", resolve, {once:true});
+      img.addEventListener("error", reject, {once:true});
+    });
+    if (!img.naturalWidth) throw new Error("Intro image unavailable");
+  }));
+  timeout = window.setTimeout(hideProfileIntro, 4500);
+  ready.then(() => {
+    if (profileIntro.classList.contains("is-hidden")) return;
+    clearTimeout(timeout);
+    profileIntro.classList.add("is-ready");
+    window.setTimeout(hideProfileIntro, 2500);
+  }).catch(() => { clearTimeout(timeout); hideProfileIntro(); });
   profileIntro.addEventListener("click", hideProfileIntro, { once: true });
   window.addEventListener("touchstart", hideProfileIntro, { once: true, passive: true });
   window.addEventListener("wheel", hideProfileIntro, { once: true, passive: true });
