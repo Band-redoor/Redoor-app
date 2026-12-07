@@ -12,7 +12,7 @@ let hasSeenIntro = false;
 
 try {
   hasSeenIntro = sessionStorage.getItem(introSeenKey) === "true";
-  sessionStorage.setItem(introSeenKey, "true");
+  
 } catch {
   // 내부 메뉴 이동은 URL 표시로도 인트로를 건너뜁니다.
 }
@@ -20,7 +20,7 @@ try {
 if (profileIntro && (hasSeenIntro || skipIntroFromNavigation || window.RedoorFan?.intro() === false)) {
   profileIntro.classList.add("is-hidden");
 } else if (profileIntro) {
-  const images = [...profileIntro.querySelectorAll(".intro-image img")];
+  const images = [...profileIntro.querySelectorAll(".intro-photo")];
   let timeout;
   const ready = Promise.all(images.map(async img => {
     if (img.decode) await img.decode();
@@ -30,16 +30,17 @@ if (profileIntro && (hasSeenIntro || skipIntroFromNavigation || window.RedoorFan
     });
     if (!img.naturalWidth) throw new Error("Intro image unavailable");
   }));
-  timeout = window.setTimeout(hideProfileIntro, 4500);
+  timeout = window.setTimeout(hideProfileIntro, 8000);
   ready.then(() => {
     if (profileIntro.classList.contains("is-hidden")) return;
     clearTimeout(timeout);
     profileIntro.classList.add("is-ready");
+    try { sessionStorage.setItem(introSeenKey, "true"); } catch {}
     window.setTimeout(hideProfileIntro, 2500);
   }).catch(() => { clearTimeout(timeout); hideProfileIntro(); });
   profileIntro.addEventListener("click", hideProfileIntro, { once: true });
-  window.addEventListener("touchstart", hideProfileIntro, { once: true, passive: true });
-  window.addEventListener("wheel", hideProfileIntro, { once: true, passive: true });
+  profileIntro.addEventListener("touchstart", hideProfileIntro, { once: true, passive: true });
+  profileIntro.addEventListener("wheel", hideProfileIntro, { once: true, passive: true });
 }
 
 if (skipIntroFromNavigation) {
