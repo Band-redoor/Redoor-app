@@ -26,3 +26,5 @@
 .fan-dark .fan-page #fan-content>button{background:#eee;color:#171717;-webkit-text-fill-color:#171717}
 .fan-page input,.fan-page select,.fan-page textarea{-webkit-text-fill-color:currentColor}
 .fan-page input::file-selector-button{font:inherit;border:0;background:var(--fan-hover);color:var(--fan-ink);-webkit-text-fill-color:currentColor;padding:8px 12px;border-radius:3px;margin-right:10px;cursor:pointer}
+
+html body .fan-page #fan-content > button {background:#171717!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}html.fan-dark body .fan-page #fan-content > button{background:#eee!important;color:#171717!important;-webkit-text-fill-color:#171717!important;}
