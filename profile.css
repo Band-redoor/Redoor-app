@@ -1,0 +1,366 @@
+:root {
+  --black: #111111;
+  --white: #ffffff;
+  --line: #dedede;
+  --muted: #727272;
+  --placeholder: #eeeeee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--black);
+  background: var(--white);
+  font-family: Arial, "Pretendard", "Noto Sans KR", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-header {
+  height: 94px;
+  padding: 0 4vw;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-brand img {
+  display: block;
+  width: 190px;
+  height: auto;
+  margin-left: -14px;
+}
+
+.profile-nav {
+  display: flex;
+  gap: 42px;
+}
+
+.profile-nav a {
+  padding: 4px 0 3px;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.profile-nav a.active {
+  border-bottom-color: var(--black);
+}
+
+.profile-main {
+  min-height: calc(100vh - 164px);
+  padding: 63px 4vw 58px;
+}
+
+.profile-title-row {
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--black);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.profile-title-row h1 {
+  margin: 0 0 0 auto;
+  font-size: clamp(28px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding: 30px 0 38px;
+}
+
+.member-card {
+  min-width: 0;
+}
+
+.member-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--placeholder);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.member-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.photo-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 30px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+  transform: translateY(-50%);
+  opacity: 0.42;
+  transition: opacity 180ms ease;
+}
+
+.photo-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-top: 1.5px solid rgba(245, 245, 245, 0.95);
+  border-right: 1.5px solid rgba(245, 245, 245, 0.95);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
+}
+
+.photo-prev {
+  left: 5px;
+}
+
+.photo-prev::before {
+  left: 10px;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.photo-next {
+  right: 5px;
+}
+
+.photo-next::before {
+  right: 10px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.member-card h2 {
+  margin: 15px 0 7px;
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.05em;
+}
+
+.member-card h2 span {
+  font-size: 0.62em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.member-card p {
+  margin: 0 0 0 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.member-instagram {
+  display: inline-block;
+  margin-top: 4px;
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .member-card:hover .member-photo {
+    transform: scale(1.025);
+  }
+
+  .member-instagram:hover {
+    color: var(--black);
+  }
+
+  .member-photo-frame:hover .photo-arrow {
+    opacity: 0.82;
+  }
+
+  .photo-arrow:hover {
+    opacity: 1;
+  }
+}
+
+.profile-footer {
+  min-height: 70px;
+  padding: 0 4vw;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.site-updated {
+  white-space: nowrap;
+}
+
+.visitor-counter {
+  white-space: nowrap;
+}
+
+.visitor-counter strong {
+  color: var(--black);
+  font: inherit;
+  font-weight: 600;
+}
+
+.profile-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  opacity: 1;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 900ms;
+}
+
+.profile-intro.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-image {
+  position: relative;
+  width: min(92vw, 1200px);
+  height: auto;
+  background: transparent;
+  overflow: hidden;
+}
+
+.intro-image .intro-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: initial;
+}
+
+.intro-image .intro-logo {
+  position: absolute;
+  z-index: 1;
+  top: auto;
+  bottom: 4%;
+  left: 50%;
+  width: 52%;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+}
+
+.profile-intro p {
+  margin: 0;
+  color: #b9b9b9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 680px) {
+  .profile-header {
+    height: 76px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .profile-brand {
+    flex: 0 0 auto;
+  }
+
+  .profile-brand img {
+    width: 150px;
+    margin-left: -8px;
+  }
+
+  .profile-nav {
+    flex: 0 0 auto;
+    gap: 12px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .profile-nav a {
+    font-size: 10px;
+  }
+
+  .profile-main {
+    padding: 44px 18px 42px;
+  }
+
+  .profile-title-row h1 {
+    font-size: 28px;
+  }
+
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+    padding-top: 24px;
+  }
+
+  .member-card h2 {
+    margin-top: 10px;
+    font-size: 22px;
+  }
+
+  .photo-arrow {
+    width: 28px;
+    height: 42px;
+    opacity: 0.56;
+  }
+
+  .photo-arrow::before {
+    width: 10px;
+    height: 10px;
+  }
+
+  .profile-footer {
+    min-height: 62px;
+    padding: 0 18px;
+  }
+
+  .intro-image {
+  width: min(92vw, 108vh);
+  height: auto;
+  }
+
+  .intro-image .intro-logo {
+  top: auto;
+  bottom: 3%;
+  left: 50%;
+  width: 60%;
+  transform: translateX(-50%);
+  }
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-intro {
+    transition: none;
+  }
+}
