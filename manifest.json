@@ -2,7 +2,7 @@
   "id": "./",
   "name": "REDOOR FAN-MADE",
   "short_name": "REDOOR",
-  "start_url": "./index.html?skipIntro=1",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111111",
