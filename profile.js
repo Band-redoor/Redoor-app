@@ -17,7 +17,7 @@ try {
   // 내부 메뉴 이동은 URL 표시로도 인트로를 건너뜁니다.
 }
 
-if (profileIntro && (hasSeenIntro || skipIntroFromNavigation)) {
+if (profileIntro && (hasSeenIntro || skipIntroFromNavigation || window.RedoorFan?.intro() === false)) {
   profileIntro.classList.add("is-hidden");
 } else if (profileIntro) {
   const images = [...profileIntro.querySelectorAll(".intro-image img")];
