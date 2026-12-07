@@ -36,7 +36,7 @@ if (profileIntro && (hasSeenIntro || skipIntroFromNavigation || window.RedoorFan
     clearTimeout(timeout);
     profileIntro.classList.add("is-ready");
     try { sessionStorage.setItem(introSeenKey, "true"); } catch {}
-    window.setTimeout(hideProfileIntro, 2500);
+    window.setTimeout(hideProfileIntro, 2000);
   }).catch(() => { clearTimeout(timeout); hideProfileIntro(); });
   profileIntro.addEventListener("click", hideProfileIntro, { once: true });
   profileIntro.addEventListener("touchstart", hideProfileIntro, { once: true, passive: true });
