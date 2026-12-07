@@ -364,3 +364,7 @@ a {
     transition: none;
   }
 }
+
+/* Reveal the photo and logo together only after both are decoded. */
+.profile-intro:not(.is-ready) .intro-image, .profile-intro:not(.is-ready) > p { visibility: hidden; }
+.profile-intro.is-hidden:not(.is-ready) { transition: none; }
