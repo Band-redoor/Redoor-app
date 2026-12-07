@@ -302,6 +302,7 @@ function selectEvents(events, clickedDate = events[0].displayDate || events[0].d
     calendarButton.textContent = "캘린더에 추가";
     calendarButton.addEventListener("click", () => exportRedoorCalendar(events[index]));
     block.appendChild(calendarButton);
+    window.RedoorFan?.attach(block, events[index]);
     if (index > 0) {
       block.style.marginTop = "42px";
       block.style.paddingTop = "42px";
