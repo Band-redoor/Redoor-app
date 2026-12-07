@@ -56,6 +56,7 @@ const REDOOR_EVENTS = [
     date: "2026-07-19",
     type: "FESTIVAL",
     title: "SOUNDBERRY FESTA' 26",
+    setlist: ["청우","우리 아픈 이야기","사랑의 미학","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","영원은 그렇듯","Feathers"],
     time: "17:50 ~ 18:40",
     location: "KINTEX 제2전시장 Hall 9",
     ticketLinks: [
@@ -89,6 +90,7 @@ const REDOOR_EVENTS = [
     date: "2026-07-26",
     type: "LIVE",
     title: "Billboard Live TAIPEI (1st Show)",
+    setlist: ["21가지의 월세계","검은 하늘 아래","흑백동화","0g 愛鐘","어쩌겠어요 내 맘이 그렇다는데 (재즈 ver.)","사랑의 미학","욕망주사기","세상:소음","내 방안은 푸른 바다","영원은 그렇듯","Feathers"],
     time: "16:00",
     kstTime: "17:00",
     location: "Billboard Live TAIPEI",
@@ -103,6 +105,7 @@ const REDOOR_EVENTS = [
     date: "2026-07-26",
     type: "LIVE",
     title: "Billboard Live TAIPEI (2nd Show)",
+    setlist: ["snow8","Dear Freddy","청우","+","ron","우리 아픈 이야기","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","영원은 그렇듯","Feathers","서울대입구역","어쩌겠어요 내 맘이 그렇다는데 (재즈 ver.)","사랑의 미학","욕망주사기"],
     time: "19:00",
     kstTime: "20:00",
     location: "Billboard Live TAIPEI",
@@ -124,6 +127,7 @@ const REDOOR_EVENTS = [
     date: "2026-08-02",
     type: "FESTIVAL",
     title: "2026 Incheon Pentaport Rock Festival",
+    setlist: ["Feathers","Dear Freddy","사랑의 미학","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","영원은 그렇듯"],
     time: "15:50 ~ 16:30",
     location: "송도달빛축제공원",
     ticketLinks: [
@@ -154,6 +158,7 @@ const REDOOR_EVENTS = [
     date: "2026-08-15",
     type: "FESTIVAL",
     title: "2026 Jeonju Ultimate Music Festival",
+    setlist: ["허수아비","Dear Freddy","사랑의 미학","Feathers","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","우리 아픈 이야기"],
     time: "19:00 - 19:50",
     location: "전주대학교 인조잔디구장",
     ticketLinks: [
@@ -175,6 +180,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-04",
     type: "FESTIVAL",
     title: "MU:CON 2026 SHOWCASE",
+    setlist: ["사랑의 미학","영원은 그렇듯","Feathers","우리 아픈 이야기","욕망주사기"],
     time: "20:00~21:00",
     location: "용산어린이정원",
     ticketLinks: [
@@ -188,6 +194,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-06",
     type: "FESTIVAL",
     title: "MADLY MEDLEY 2026",
+    setlist: ["사랑의 미학","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","우리 아픈 이야기","영원은 그렇듯","Feathers"],
     time: "13:30~14:10",
     location: "문화비축기지",
     ticketLinks: [
@@ -210,6 +217,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-11",
     type: "FESTIVAL",
     title: "2026 KAIST ART AND MUSIC FESTIVAL",
+    setlist: ["Feathers","세상:소음","사랑의 미학","욕망주사기","영원은 그렇듯"],
     time: "20:10~20:50",
     location: "KAIST 캠퍼스"
   },
@@ -224,6 +232,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-14",
     type: "FESTIVAL",
     title: "MASTERPEACE : WONDERLAND",
+    setlist: ["Feathers","세상:소음","사랑의 미학","욕망주사기","영원은 그렇듯"],
     time: "추후 공개",
     location: "경희대학교 서울캠퍼스"
   },
@@ -231,6 +240,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-18",
     type: "FESTIVAL",
     title: "2026 비룡제",
+    setlist: ["사랑의 미학","세상:소음","Feathers","욕망주사기","영원은 그렇듯"],
     time: "20:00~ ",
     location: "인하대학교 대운동장"
   },
@@ -238,6 +248,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-26",
     type: "LIVE",
     title: "2026 Redoor 단독콘서트 <Memory>",
+    setlist: ["추락메이트","고요함 속에 울음은","0g 愛鐘","청우","+","ron","우리 아픈 이야기","21가지의 월세계","검은 하늘 아래","Feathers","아게하","버릇","Dear Freddy","사랑의 미학","세상:소음","욕망주사기","흉터","서울대입구역","내 방안은 푸른 바다","아직도 사랑하면 안 되는 건가요","작은세계","영원은 그렇듯"],
     time: "18:00",
     location: "올림픽공원 올림픽홀",
     ticketOpen: "2026. 08. 28. (금) 20:00",
@@ -254,6 +265,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-27",
     type: "LIVE",
     title: "2026 Redoor 단독콘서트 <Memory>",
+    setlist: ["추락메이트","고요함 속에 울음은","0g 愛鐘","청우","+","ron","우리 아픈 이야기","21가지의 월세계","검은 하늘 아래","Feathers","아게하","버릇","Dear Freddy","사랑의 미학","세상:소음","욕망주사기","흉터","서울대입구역","내 방안은 푸른 바다","아직도 사랑하면 안 되는 건가요","작은세계","허수아비","영원은 그렇듯"],
     time: "17:00",
     location: "올림픽공원 올림픽홀",
     ticketOpen: "2026. 08. 28. (금) 20:00",
@@ -263,6 +275,7 @@ const REDOOR_EVENTS = [
     date: "2026-09-30",
     type: "FESTIVAL",
     title: "2026학년도 백양체전 [ENCORE]",
+    setlist: ["아게하","버릇","사랑의 미학","세상:소음","욕망주사기","영원은 그렇듯"],
     time: "20:30~",
     location: "강남대학교"
   },
@@ -270,6 +283,7 @@ const REDOOR_EVENTS = [
     date: "2026-10-01",
     type: "FESTIVAL",
     title: "2026 애국한양응원제 : 오름",
+    setlist: ["아게하","버릇","사랑의 미학","세상:소음","욕망주사기","영원은 그렇듯"],
     time: "20:00~",
     location: "한양대학교 서울캠퍼스 노천극장",
   },
@@ -277,6 +291,7 @@ const REDOOR_EVENTS = [
     date: "2026-10-02",
     type: "FESTIVAL",
     title: "2026 부산국제록페스티벌",
+    setlist: ["사랑의 미학","버릇","아게하","세상:소음","욕망주사기","영원은 그렇듯"],
     time: "13:30~14:00",
     location: "삼락생태공원 GREEN stage",
     ticketLinks: [
@@ -290,6 +305,7 @@ const REDOOR_EVENTS = [
     date: "2026-10-08",
     type: "FESTIVAL",
     title: "한국외국어대학교 QUINQUATRIA : Twilight",
+    setlist: ["아게하","버릇","사랑의 미학","Feathers","욕망주사기","영원은 그렇듯"],
     time: "추후 공개",
     location: "한국외국어대학교 서울캠퍼스"
   },
@@ -297,6 +313,7 @@ const REDOOR_EVENTS = [
     date: "2026-10-17",
     type: "FESTIVAL",
     title: "GRAND MINT FESTIVAL 2026",
+    setlist: ["추락메이트","Feathers","아게하","버릇","Dear Freddy","사랑의 미학","세상:소음","욕망주사기","내 방안은 푸른 바다","영원은 그렇듯"],
     time: "18:30~19:30",
     location: "올림픽공원 KSPO DOME",
     ticketLinks: [
@@ -318,6 +335,7 @@ const REDOOR_EVENTS = [
     date: "2026-10-24",
     type: "FESTIVAL",
     title: "2026 대덕대청호물결축제",
+    setlist: ["아직도 사랑하면 안 되는 건가요","사랑의 미학","Feathers","청우","아게하","버릇","욕망주사기","미발매곡","영원은 그렇듯"],
     time: "19:30~20:30",
     location: "대청공원 동편광장"
   },
@@ -325,6 +343,7 @@ const REDOOR_EVENTS = [
   date: "2026-10-27",
   type: "FESTIVAL",
   title: "상지대학교 가을 축제 [낭만동화]",
+    setlist: ["사랑의 미학","Feathers","아게하","버릇","욕망주사기","영원은 그렇듯","세상:소음"],
   time: "21:30~",
   location: "상지대학교 소운동장"
 },
@@ -332,6 +351,7 @@ const REDOOR_EVENTS = [
   date: "2026-11-24",
   type: "FESTIVAL",
   title: "2026 광운대학교 EPILOGUE",
+    setlist: ["사랑의 미학","Feathers","아게하","버릇","욕망주사기","영원은 그렇듯"],
   time: "17:40~18:40",
   location: "광운대학교"
 },
@@ -339,6 +359,7 @@ const REDOOR_EVENTS = [
   date: "2026-12-06",
   type: "LIVE",
   title: "MINT FESTA vol.89",
+    setlist: ["snow8","아게하","사랑의 미학","버릇","Feathers","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","영원은 그렇듯"],
   time: "17:00",
   location: "KT&G 상상마당 홍대 라이브홀",
   ticketOpen: "2026. 10. 08. (목) 18:00",
