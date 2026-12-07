@@ -20,7 +20,7 @@ try {
 if (profileIntro && (hasSeenIntro || skipIntroFromNavigation)) {
   profileIntro.classList.add("is-hidden");
 } else if (profileIntro) {
-  window.setTimeout(hideProfileIntro, 1200);
+  window.setTimeout(hideProfileIntro, 3000);
   profileIntro.addEventListener("click", hideProfileIntro, { once: true });
   window.addEventListener("touchstart", hideProfileIntro, { once: true, passive: true });
   window.addEventListener("wheel", hideProfileIntro, { once: true, passive: true });
