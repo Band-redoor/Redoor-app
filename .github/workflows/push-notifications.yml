@@ -1,0 +1,29 @@
+name: REDOOR push notifications
+on:
+  push:
+    branches: [main]
+    paths: [events.js]
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: redoor-push-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/push-notifications.mjs
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          BEFORE: ${{ github.event.before }}
+          MODE: ${{ github.event_name == 'push' && 'updates' || github.event_name == 'workflow_dispatch' && 'check' || 'tickets' }}
