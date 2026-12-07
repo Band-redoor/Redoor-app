@@ -10,13 +10,13 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "icons/icon.svg?v=22",
+      "src": "icons/icon.svg?v=27",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable.svg?v=22",
+      "src": "icons/icon-maskable.svg?v=27",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
