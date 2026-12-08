@@ -402,8 +402,8 @@ const REDOOR_EVENTS = [
   date: "2026-12-31",
   type: "FESTIVAL",
   title: "COUNTDOWN FANTASY 2026-2027",
-  time: "추후공개",
-  location: "킨텍스 제2전시장 7홀, 8홀",
+  time: "20:20~21:10",
+  location: "킨텍스 제2전시장 8홀 (VIVID PLANET 27)",
  ticketLinks: [
   {
     name: "NOL",
