@@ -19,7 +19,9 @@ const fields=['date','time','kstTime','location','ticketOpen','ticket','ticketLi
 for(const e of events.filter(e=>!e.yearly&&e.date>=today)){
 const exact=old.find(o=>o.title===e.title&&o.date===e.date);
 const candidates=old.filter(o=>o.title===e.title);
-const prev=exact||(candidates.length===1&&events.filter(x=>x.title===e.title).length===1?candidates[0]:null);
+const sameSlot=o=>o.date===e.date&&o.type===e.type&&o.location===e.location&&o.time===e.time;
+const slots=old.filter(sameSlot);
+const prev=exact||(candidates.length===1&&events.filter(x=>x.title===e.title).length===1?candidates[0]:null)||(slots.length===1&&events.filter(sameSlot).length===1&&!events.some(x=>x.title===slots[0].title&&x.date===slots[0].date)?slots[0]:null);
 const changed=prev?fields.filter(f=>JSON.stringify(prev[f]??'')!==JSON.stringify(e[f]??'')):[];
 if(!prev||changed.length)await send(prev?'일정이 변경되었습니다':'새로운 일정이 등록되었습니다',e.date+' '+e.title+(e.time?' · '+e.time:''),['schedule'],process.env.GITHUB_SHA+e.date+e.title);
 }}
