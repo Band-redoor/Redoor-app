@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry-run = no pushes; owner-test = verified owner device only; reconcile = production ticket reminders'
+        description: 'dry-run = no pushes; owner-test = two verified owner devices only; reconcile = production ticket reminders'
         type: choice
         required: true
         default: dry-run
@@ -42,7 +42,6 @@ jobs:
         run: node scripts/push-notifications.mjs
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-          OWNER_TEST_SUBSCRIPTION_ID: ${{ inputs.mode == 'owner-test' && secrets.OWNER_TEST_SUBSCRIPTION_ID || '' }}
           BEFORE: ${{ github.event.before }}
           MODE: ${{ github.event_name == 'push' && 'updates' || inputs.mode }}
           TEST_KIND: ${{ inputs.test_kind }}
