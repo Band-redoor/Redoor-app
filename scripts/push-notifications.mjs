@@ -14,7 +14,7 @@ async function api(path,body,method=body?'POST':'GET'){const res=await fetch('ht
 async function send(title,body,tags,id,when,name){const result=await api('notifications',{app_id,target_channel:'push',headings:{en:title},contents:{en:body},filters:tags.map(t=>({field:'tag',key:t,relation:'=',value:'1'})),url:base+'schedule.html',chrome_web_icon:base+'icons/icon-maskable.svg',idempotency_key:uuid(id),...(when?{send_after:new Date(when).toISOString(),name}: {})});if(result.errors&&!result.id)throw Error('OneSignal rejected notification');return result;}
 // Only new performances and first publication of a performance time send schedule pushes.
 const hasTime=e=>/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/.test(String(e?.time??''));
-const scheduleHeading=(prev,e)=>!prev?'새로운 공연 일정이 등록되었습니다':!hasTime(prev)&&hasTime(e)?'공연 시간이 공개되었습니다':null;
+const scheduleHeading=(prev,e)=>e.pushHold===true?null:(!prev||prev.pushHold===true)?'새로운 공연 일정이 등록되었습니다':!hasTime(prev)&&hasTime(e)?'공연 시간이 공개되었습니다':null;
 const isPerformance=e=>!e.yearly&&['LIVE','FESTIVAL'].includes(e.type);
 const testKinds={
   'new-performance':{title:'새로운 공연 일정이 등록되었습니다',body:'2099-01-30 [테스트] REDOOR 공연 · 추후공개'},
@@ -45,6 +45,10 @@ function selfTest(){
   const p={type:'FESTIVAL',title:'TEST',date:'2099-01-30',time:'추후공개'};
   const q={...p,time:'18:00~18:50'};
   assert(scheduleHeading(null,p)===testKinds['new-performance'].title,'new TBA');
+  assert(!scheduleHeading(null,{...q,pushHold:true}),'held new performance must be silent');
+  assert(!scheduleHeading(p,{...q,pushHold:true}),'held update must be silent');
+  assert(scheduleHeading({...q,pushHold:true},q)===testKinds['new-performance'].title,'approval releases held announcement');
+  assert(reminders([{...q,pushHold:true,ticketOpen:'2099. 01. 01. 20:00'}]).size===0,'held reminders must not be scheduled');
   assert(scheduleHeading(null,q)===testKinds['new-performance'].title,'new timed');
   assert(scheduleHeading(p,q)===testKinds['performance-time'].title,'first time');
   assert(scheduleHeading({...p,time:''},q)===testKinds['performance-time'].title,'blank to time');
@@ -85,7 +89,7 @@ if(heading)await send(heading,e.date+' '+e.title+(e.time?' · '+e.time:''),['sch
 }}
 function reminders(list){
  const out=new Map();
- for(const e of list.filter(e=>!e.yearly&&e.date>=today&&e.ticketOpen)){
+ for(const e of list.filter(e=>!e.yearly&&e.date>=today&&e.ticketOpen&&e.pushHold!==true)){
  const m=e.ticketOpen.match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\..*?(\d{1,2}):(\d{2})/);
  if(!m){console.warn('Unrecognized ticket date: '+e.title);continue;}
  const p=x=>x.padStart(2,'0'), open=Date.parse(m[1]+'-'+p(m[2])+'-'+p(m[3])+'T'+p(m[4])+':'+m[5]+':00+09:00');
