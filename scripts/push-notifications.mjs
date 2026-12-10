@@ -5,20 +5,63 @@ import {execFileSync} from 'node:child_process';
 const app_id='7a7133e8-e163-41d3-a34a-c870d9b66751';
 const base='https://band-redoor.github.io/Redoor-app/';
 const key=process.env.ONESIGNAL_API_KEY;
-if(!key) throw Error('Missing API secret');
+if(!key&&process.env.MODE!=='dry-run') throw Error('Missing API secret');
 const parse=s=>vm.runInNewContext(s+'\nREDOOR_EVENTS',{}, {timeout:1000});
 const events=parse(fs.readFileSync('events.js','utf8'));
 const now=Date.now(), today=new Date(now+9*3600000).toISOString().slice(0,10);
 const uuid=s=>{let h=crypto.createHash('sha256').update(s).digest('hex');return h.slice(0,8)+'-'+h.slice(8,12)+'-4'+h.slice(13,16)+'-8'+h.slice(17,20)+'-'+h.slice(20,32)};
 async function api(path,body,method=body?'POST':'GET'){const res=await fetch('https://api.onesignal.com/'+path,{method,headers:{Authorization:'Key '+key,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});if(!res.ok)throw Error('OneSignal HTTP '+res.status);return res.json()}
 async function send(title,body,tags,id,when,name){const result=await api('notifications',{app_id,target_channel:'push',headings:{en:title},contents:{en:body},filters:tags.map(t=>({field:'tag',key:t,relation:'=',value:'1'})),url:base+'schedule.html',chrome_web_icon:base+'icons/icon-maskable.svg',idempotency_key:uuid(id),...(when?{send_after:new Date(when).toISOString(),name}: {})});if(result.errors&&!result.id)throw Error('OneSignal rejected notification');return result;}
-if(process.env.MODE==='check'){await api('apps/'+app_id);console.log('API connection OK');}
-else if(process.env.MODE==='updates'){
-const old=parse(execFileSync('git',['show',process.env.BEFORE+':events.js'],{encoding:'utf8'}));
 // Only new performances and first publication of a performance time send schedule pushes.
 const hasTime=e=>/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/.test(String(e?.time??''));
 const scheduleHeading=(prev,e)=>!prev?'새로운 공연 일정이 등록되었습니다':!hasTime(prev)&&hasTime(e)?'공연 시간이 공개되었습니다':null;
-for(const e of events.filter(e=>!e.yearly&&e.date>=today&&['LIVE','FESTIVAL'].includes(e.type))){
+const isPerformance=e=>!e.yearly&&['LIVE','FESTIVAL'].includes(e.type);
+const testKinds={
+  'new-performance':{title:'새로운 공연 일정이 등록되었습니다',body:'2099-01-30 [테스트] REDOOR 공연 · 추후공개'},
+  'performance-time':{title:'공연 시간이 공개되었습니다',body:'2099-01-30 [테스트] REDOOR 공연 · 18:00~18:50'},
+  'ticket-reminder':{title:'티켓 오픈 15분 전',body:'[테스트] REDOOR 공연 · 20:00'}
+};
+function ownerPayload(kind,subscription,id){
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(subscription??''))throw Error('Set a verified OWNER_TEST_SUBSCRIPTION_ID first; no push sent');
+  if(!Object.hasOwn(testKinds,kind))throw Error('Unknown test kind; no push sent');
+  const m=testKinds[kind];
+  return {app_id,target_channel:'push',include_subscription_ids:[subscription],headings:{en:m.title},contents:{en:m.body},url:base+'schedule.html',chrome_web_icon:base+'icons/icon-maskable.svg',idempotency_key:uuid(id),name:'REDOOR_OWNER_TEST:'+kind};
+}
+function selfTest(){
+  const assert=(ok,msg)=>{if(!ok)throw Error('Self-test failed: '+msg)};
+  const p={type:'FESTIVAL',title:'TEST',date:'2099-01-30',time:'추후공개'};
+  const q={...p,time:'18:00~18:50'};
+  assert(scheduleHeading(null,p)===testKinds['new-performance'].title,'new TBA');
+  assert(scheduleHeading(null,q)===testKinds['new-performance'].title,'new timed');
+  assert(scheduleHeading(p,q)===testKinds['performance-time'].title,'first time');
+  assert(scheduleHeading({...p,time:''},q)===testKinds['performance-time'].title,'blank to time');
+  for(const e of [{...p,ticketLinks:[{name:'NOL'}]},{...p,ticketOpen:'2099.01.01. 20:00'},{...p,date:'2099-01-31'},{...p,location:'new'},{...p,title:'typo'}])assert(!scheduleHeading(p,e),'silent metadata edit');
+  assert(!scheduleHeading(q,{...q,time:'19:00'}),'known time change');
+  assert(!isPerformance({...p,type:'RELEASE'}),'non-performance');
+  assert(!isPerformance({...p,yearly:true}),'annual event');
+  const fake='00000000-0000-4000-8000-000000000001';
+  for(const kind of Object.keys(testKinds)){
+    const payload=ownerPayload(kind,fake,'dry-run');
+    assert(payload.include_subscription_ids.length===1&&payload.include_subscription_ids[0]===fake,'single device');
+    assert(!('filters' in payload)&&!('included_segments' in payload)&&!('include_aliases' in payload),'no broad targeting');
+  }
+  let rejected=false;try{ownerPayload('new-performance','','dry-run')}catch{rejected=true}
+  assert(rejected,'missing owner ID must stop');
+  console.log('Offline notification checks passed; no API calls made');
+}
+if(process.env.MODE==='dry-run'){selfTest();}
+else if(process.env.MODE==='owner-test'){
+  selfTest();
+  const payload=ownerPayload(process.env.TEST_KIND,process.env.OWNER_TEST_SUBSCRIPTION_ID, 'owner-test|'+process.env.GITHUB_RUN_ID+'|'+process.env.GITHUB_RUN_ATTEMPT+'|'+process.env.TEST_KIND);
+  const result=await api('notifications',payload);
+  if(result.errors||!result.id)throw Error('Owner test not accepted by OneSignal');
+  console.log('Single-device test accepted by OneSignal; confirm receipt on the owner device before deploying changes');
+}
+else if(process.env.MODE==='check'){await api('apps/'+app_id);console.log('API connection OK');}
+else if(process.env.MODE==='updates'){
+const old=parse(execFileSync('git',['show',process.env.BEFORE+':events.js'],{encoding:'utf8'}));
+
+for(const e of events.filter(e=>isPerformance(e)&&e.date>=today)){
 const exact=old.find(o=>o.title===e.title&&o.date===e.date);
 const candidates=old.filter(o=>o.title===e.title);
 const sameSlot=o=>o.date===e.date&&o.type===e.type&&o.location===e.location&&o.time===e.time;
