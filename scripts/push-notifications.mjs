@@ -80,7 +80,8 @@ else if(process.env.MODE==='updates'){
 const old=parse(execFileSync('git',['show',process.env.BEFORE+':events.js'],{encoding:'utf8'}));
 
 for(const e of events.filter(e=>isPerformance(e)&&e.date>=today)){
-const exact=old.find(o=>o.title===e.title&&o.date===e.date);
+// Preserve notification identity across display-title corrections.
+const exact=old.find(o=>(o.notificationKey||o.title)===(e.notificationKey||e.title)&&o.date===e.date);
 const candidates=old.filter(o=>o.title===e.title);
 const sameSlot=o=>o.date===e.date&&o.type===e.type&&o.location===e.location&&o.time===e.time;
 const slots=old.filter(sameSlot);
@@ -96,7 +97,7 @@ function reminders(list){
  const p=x=>x.padStart(2,'0'), open=Date.parse(m[1]+'-'+p(m[2])+'-'+p(m[3])+'T'+p(m[4])+':'+m[5]+':00+09:00');
  for(const n of [1440,30,15]){
  const due=open-n*60000;if(!Number.isFinite(due)||due<=now)continue;
- const id=uuid(e.title+'|'+open+'|'+n);
+ const id=uuid((e.notificationKey||e.title)+'|'+open+'|'+n);
  out.set(id,{due,n,title:e.title,time:p(m[4])+':'+m[5]});
  }}
  return out;
