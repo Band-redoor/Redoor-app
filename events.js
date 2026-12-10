@@ -424,6 +424,26 @@ const REDOOR_EVENTS = [
 ]
 },
 {
+  date: "2027-01-16",
+  type: "LIVE",
+  title: "FIRST TRACK (REDOOR)",
+  time: "14:00",
+  location: "부산 벡스코 오디토리움",
+  ticketOpen: "2026. 12. 17. (목) 19:00",
+  ticket: "티켓링크",
+  pushHold: true
+},
+{
+  date: "2027-01-17",
+  type: "LIVE",
+  title: "FIRST TRACK (REDOOR · N.Flying)",
+  time: "13:30",
+  location: "부산 벡스코 오디토리움",
+  ticketOpen: "2026. 12. 17. (목) 20:00",
+  ticket: "티켓링크",
+  pushHold: true
+},
+{
   date: "2027-01-30",
   type: "FESTIVAL",
   title: "2027 FIRST MUSIC STATION",
