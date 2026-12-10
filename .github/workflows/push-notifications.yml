@@ -4,6 +4,19 @@ on:
     branches: [main]
     paths: [events.js]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run = no pushes; owner-test = verified owner device only; reconcile = production ticket reminders'
+        type: choice
+        required: true
+        default: dry-run
+        options: [dry-run, owner-test, reconcile]
+      test_kind:
+        description: 'Owner-only test notification type'
+        type: choice
+        required: true
+        default: new-performance
+        options: [new-performance, performance-time, ticket-reminder]
 permissions:
   contents: read
 concurrency:
@@ -20,8 +33,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/push-notifications.mjs
+      - name: Offline safety checks (no push)
+        run: node scripts/push-notifications.mjs
+        env:
+          MODE: dry-run
+      - name: Run selected notification mode
+        if: github.event_name == 'push' || inputs.mode != 'dry-run'
+        run: node scripts/push-notifications.mjs
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          OWNER_TEST_SUBSCRIPTION_ID: ${{ inputs.mode == 'owner-test' && secrets.OWNER_TEST_SUBSCRIPTION_ID || '' }}
           BEFORE: ${{ github.event.before }}
-          MODE: ${{ github.event_name == 'push' && 'updates' || 'reconcile' }}
+          MODE: ${{ github.event_name == 'push' && 'updates' || inputs.mode }}
+          TEST_KIND: ${{ inputs.test_kind }}
