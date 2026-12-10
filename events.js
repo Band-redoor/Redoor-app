@@ -426,8 +426,9 @@ const REDOOR_EVENTS = [
 {
   date: "2027-01-16",
   type: "LIVE",
-  title: "FIRST TRACK (REDOOR)",
-  time: "14:00",
+  title: "2027 First Track #1 [ Redoor ]",
+  notificationKey: "FIRST TRACK (REDOOR)",
+  time: "14:00~15:40",
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 19:00",
   ticket: "티켓링크",
@@ -436,8 +437,9 @@ const REDOOR_EVENTS = [
 {
   date: "2027-01-17",
   type: "LIVE",
-  title: "FIRST TRACK (REDOOR · N.Flying)",
-  time: "13:30",
+  title: "2027 First Track #1 [ Redoor & N.Flying ]",
+  notificationKey: "FIRST TRACK (REDOOR · N.Flying)",
+  time: "13:30~16:10",
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 20:00",
   ticket: "티켓링크",
