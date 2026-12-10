@@ -15,16 +15,17 @@ async function send(title,body,tags,id,when,name){const result=await api('notifi
 if(process.env.MODE==='check'){await api('apps/'+app_id);console.log('API connection OK');}
 else if(process.env.MODE==='updates'){
 const old=parse(execFileSync('git',['show',process.env.BEFORE+':events.js'],{encoding:'utf8'}));
-// Ticket vendor/link-only edits must not send schedule-change pushes.
-const fields=['date','time','kstTime','location','ticketOpen'];
-for(const e of events.filter(e=>!e.yearly&&e.date>=today)){
+// Only new performances and first publication of a performance time send schedule pushes.
+const hasTime=e=>/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/.test(String(e?.time??''));
+const scheduleHeading=(prev,e)=>!prev?'새로운 공연 일정이 등록되었습니다':!hasTime(prev)&&hasTime(e)?'공연 시간이 공개되었습니다':null;
+for(const e of events.filter(e=>!e.yearly&&e.date>=today&&['LIVE','FESTIVAL'].includes(e.type))){
 const exact=old.find(o=>o.title===e.title&&o.date===e.date);
 const candidates=old.filter(o=>o.title===e.title);
 const sameSlot=o=>o.date===e.date&&o.type===e.type&&o.location===e.location&&o.time===e.time;
 const slots=old.filter(sameSlot);
 const prev=exact||(candidates.length===1&&events.filter(x=>x.title===e.title).length===1?candidates[0]:null)||(slots.length===1&&events.filter(sameSlot).length===1&&!events.some(x=>x.title===slots[0].title&&x.date===slots[0].date)?slots[0]:null);
-const changed=prev?fields.filter(f=>JSON.stringify(prev[f]??'')!==JSON.stringify(e[f]??'')):[];
-if(!prev||changed.length)await send(prev?'일정이 변경되었습니다':'새로운 일정이 등록되었습니다',e.date+' '+e.title+(e.time?' · '+e.time:''),['schedule'],process.env.GITHUB_SHA+e.date+e.title);
+const heading=scheduleHeading(prev,e);
+if(heading)await send(heading,e.date+' '+e.title+(e.time?' · '+e.time:''),['schedule'],process.env.GITHUB_SHA+e.date+e.title);
 }}
 function reminders(list){
  const out=new Map();
