@@ -15,7 +15,8 @@ async function send(title,body,tags,id,when,name){const result=await api('notifi
 if(process.env.MODE==='check'){await api('apps/'+app_id);console.log('API connection OK');}
 else if(process.env.MODE==='updates'){
 const old=parse(execFileSync('git',['show',process.env.BEFORE+':events.js'],{encoding:'utf8'}));
-const fields=['date','time','kstTime','location','ticketOpen','ticket','ticketLinks'];
+// Ticket vendor/link-only edits must not send schedule-change pushes.
+const fields=['date','time','kstTime','location','ticketOpen'];
 for(const e of events.filter(e=>!e.yearly&&e.date>=today)){
 const exact=old.find(o=>o.title===e.title&&o.date===e.date);
 const candidates=old.filter(o=>o.title===e.title);
