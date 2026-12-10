@@ -158,7 +158,7 @@ const REDOOR_EVENTS = [
     date: "2026-08-15",
     type: "FESTIVAL",
     title: "2026 Jeonju Ultimate Music Festival",
-    setlist: ["허수아비","Dear Freddy","사랑의 미학","Feathers","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","영원은 그렇듯"],
+    setlist: ["허수아비","Dear Freddy","사랑의 미학","Feathers","세상:소음","욕망주사기","아직도 사랑하면 안 되는 건가요","우리 아픈 이야기","영원은 그렇듯"],
     time: "19:00 - 19:50",
     location: "전주대학교 인조잔디구장",
     ticketLinks: [
