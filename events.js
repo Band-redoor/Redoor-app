@@ -448,7 +448,7 @@ const REDOOR_EVENTS = [
   type: "FESTIVAL",
   title: "2027 FIRST MUSIC STATION",
   time: "추후공개",
-  location: "킨텍스",
+  location: "일산 킨텍스 제2전시장",
   ticketLinks: [
     {
       name: "NOL",
