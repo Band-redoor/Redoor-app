@@ -21,11 +21,24 @@ const testKinds={
   'performance-time':{title:'공연 시간이 공개되었습니다',body:'2099-01-30 [테스트] REDOOR 공연 · 18:00~18:50'},
   'ticket-reminder':{title:'티켓 오픈 15분 전',body:'[테스트] REDOOR 공연 · 20:00'}
 };
-function ownerPayload(kind,subscription,id){
-  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(subscription??''))throw Error('Set a verified OWNER_TEST_SUBSCRIPTION_ID first; no push sent');
+const ownerAliases=['main-device','sub-device'];
+const validId=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id??'');
+async function ownerSubscriptions(){
+  const ids=[];
+  for(const alias of ownerAliases){
+    const u=await api('apps/'+app_id+'/users/by/redoor_owner_test/'+encodeURIComponent(alias));
+    const subscriptions=(u.subscriptions??[]).filter(s=>s.enabled===true&&/push$/i.test(s.type??'')&&validId(s.id));
+    if(u.identity?.redoor_owner_test!==alias||subscriptions.length!==1)throw Error('Owner device '+alias+' not uniquely verified; no push sent');
+    ids.push(subscriptions[0].id);
+  }
+  if(new Set(ids).size!==ownerAliases.length)throw Error('Owner devices must be distinct; no push sent');
+  return ids;
+}
+function ownerPayload(kind,subscriptions,id){
+  if(!Array.isArray(subscriptions)||subscriptions.length!==ownerAliases.length||new Set(subscriptions).size!==subscriptions.length||!subscriptions.every(validId))throw Error('Both owner devices must be verified; no push sent');
   if(!Object.hasOwn(testKinds,kind))throw Error('Unknown test kind; no push sent');
   const m=testKinds[kind];
-  return {app_id,target_channel:'push',include_subscription_ids:[subscription],headings:{en:m.title},contents:{en:m.body},url:base+'schedule.html',chrome_web_icon:base+'icons/icon-maskable.svg',idempotency_key:uuid(id),name:'REDOOR_OWNER_TEST:'+kind};
+  return {app_id,target_channel:'push',include_subscription_ids:subscriptions,headings:{en:m.title},contents:{en:m.body},url:base+'schedule.html',chrome_web_icon:base+'icons/icon-maskable.svg',idempotency_key:uuid(id),name:'REDOOR_OWNER_TEST:'+kind};
 }
 function selfTest(){
   const assert=(ok,msg)=>{if(!ok)throw Error('Self-test failed: '+msg)};
@@ -39,23 +52,23 @@ function selfTest(){
   assert(!scheduleHeading(q,{...q,time:'19:00'}),'known time change');
   assert(!isPerformance({...p,type:'RELEASE'}),'non-performance');
   assert(!isPerformance({...p,yearly:true}),'annual event');
-  const fake='00000000-0000-4000-8000-000000000001';
+  const fake=['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002'];
   for(const kind of Object.keys(testKinds)){
     const payload=ownerPayload(kind,fake,'dry-run');
-    assert(payload.include_subscription_ids.length===1&&payload.include_subscription_ids[0]===fake,'single device');
+    assert(payload.include_subscription_ids.length===2&&payload.include_subscription_ids.every((id,i)=>id===fake[i]),'two verified devices only');
     assert(!('filters' in payload)&&!('included_segments' in payload)&&!('include_aliases' in payload),'no broad targeting');
   }
-  let rejected=false;try{ownerPayload('new-performance','','dry-run')}catch{rejected=true}
+  let rejected=false;try{ownerPayload('new-performance',fake.slice(0,1),'dry-run')}catch{rejected=true}
   assert(rejected,'missing owner ID must stop');
   console.log('Offline notification checks passed; no API calls made');
 }
 if(process.env.MODE==='dry-run'){selfTest();}
 else if(process.env.MODE==='owner-test'){
   selfTest();
-  const payload=ownerPayload(process.env.TEST_KIND,process.env.OWNER_TEST_SUBSCRIPTION_ID, 'owner-test|'+process.env.GITHUB_RUN_ID+'|'+process.env.GITHUB_RUN_ATTEMPT+'|'+process.env.TEST_KIND);
+  const payload=ownerPayload(process.env.TEST_KIND,await ownerSubscriptions(), 'owner-test|'+process.env.GITHUB_RUN_ID+'|'+process.env.GITHUB_RUN_ATTEMPT+'|'+process.env.TEST_KIND);
   const result=await api('notifications',payload);
   if(result.errors||!result.id)throw Error('Owner test not accepted by OneSignal');
-  console.log('Single-device test accepted by OneSignal; confirm receipt on the owner device before deploying changes');
+  console.log('Two-device test accepted by OneSignal; confirm receipt on owner devices before deploying changes');
 }
 else if(process.env.MODE==='check'){await api('apps/'+app_id);console.log('API connection OK');}
 else if(process.env.MODE==='updates'){
