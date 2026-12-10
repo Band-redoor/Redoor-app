@@ -431,7 +431,7 @@ const REDOOR_EVENTS = [
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 19:00",
   ticket: "티켓링크",
-  pushHold: true
+  pushAnnounced: true
 },
 {
   date: "2027-01-17",
@@ -441,7 +441,7 @@ const REDOOR_EVENTS = [
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 20:00",
   ticket: "티켓링크",
-  pushHold: true
+  pushAnnounced: true
 },
 {
   date: "2027-01-30",
