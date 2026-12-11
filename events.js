@@ -398,6 +398,14 @@ const REDOOR_EVENTS = [
   }
 ]
 },
+{
+  date: "2026-12-27",
+  type: "FESTIVAL",
+  title: "제물포 팝업 캠퍼스",
+  time: "추후 공개",
+  location: "인천 상상플랫폼",
+  pushAnnounced: true
+},
   {
   date: "2026-12-31",
   type: "FESTIVAL",
