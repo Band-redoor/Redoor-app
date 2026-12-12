@@ -374,6 +374,7 @@ const REDOOR_EVENTS = [
   date: "2026-12-12",
   type: "LIVE",
   title: "2026 Awesome Stage Special Concert : Redoor",
+    setlist: ["흑백동화","21가지의 월세계","검은 하늘 아래","추락메이트","Feathers","snow8","+","ron","아게하","작은세계","어쩌겠어요 내 맘이 그렇다는데","버릇","사랑의 미학","세상:소음","욕망주사기","내 방안은 푸른 바다","아직도 사랑하면 안 되는 건가요","영원은 그렇듯","서울대입구역"],
   time: "18:00",
   location: "KBS아레나",
   ticketOpen: "2026. 10. 14. (수) 20:00",
