@@ -365,7 +365,7 @@ renderCalendar();
 
 function exportRedoorCalendar(event) {
   const date = event.displayDate || event.date;
-  const time = (event.kstTime || event.time || "").match(/^(\d{1,2}):(\d{2})(?:\s*(?:~|-|–)\s*(\d{1,2}):(\d{2}))?$/);
+  const time = (event.kstTime || event.time || "").replace(/\s*\(예상\)$/, "").match(/^(\d{1,2}):(\d{2})(?:\s*(?:~|-|–)\s*(\d{1,2}):(\d{2}))?$/);
   const day = date.replaceAll("-", "");
   const esc = s => String(s || "").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,");
   const utc = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
