@@ -441,7 +441,12 @@ const REDOOR_EVENTS = [
   time: "14:00~15:40",
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 19:00",
-  ticket: "티켓링크",
+  ticketLinks: [
+    {
+      name: "티켓링크",
+      url: "https://www.ticketlink.co.kr/help/notice/66763"
+    }
+  ],
   pushAnnounced: true
 },
 {
@@ -452,7 +457,12 @@ const REDOOR_EVENTS = [
   time: "13:30~16:10",
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 20:00",
-  ticket: "티켓링크",
+  ticketLinks: [
+    {
+      name: "티켓링크",
+      url: "https://www.ticketlink.co.kr/help/notice/66765"
+    }
+  ],
   pushAnnounced: true
 },
 {
