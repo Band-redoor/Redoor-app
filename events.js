@@ -454,7 +454,7 @@ const REDOOR_EVENTS = [
   type: "LIVE",
   title: "2027 First Track #1 [ Redoor & N.Flying ]",
   notificationKey: "FIRST TRACK (REDOOR · N.Flying)",
-  time: "13:30~14:40 (예상)",
+  time: "13:30~14:40",
   location: "부산 벡스코 오디토리움",
   ticketOpen: "2026. 12. 17. (목) 20:00",
   ticketLinks: [
