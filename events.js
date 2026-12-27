@@ -405,7 +405,7 @@ const REDOOR_EVENTS = [
   type: "FESTIVAL",
   title: "제물포 팝업 캠퍼스",
   setlist: ["아게하","우리 아픈 이야기","Feathers","사랑의 미학","욕망주사기","영원은 그렇듯","snow8"],
-  time: "18:00~19:00",
+  time: "18:00~18:30",
   pushHold: true,
   location: "인천 상상플랫폼",
   pushAnnounced: true
