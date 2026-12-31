@@ -414,6 +414,7 @@ const REDOOR_EVENTS = [
   date: "2026-12-31",
   type: "FESTIVAL",
   title: "COUNTDOWN FANTASY 2026-2027",
+  setlist: ["아게하","추락메이트","Feathers","사랑의 미학","세상:소음","욕망주사기","서울대입구역","아직도 사랑하면 안 되는 건가요","영원은 그렇듯"],
   time: "20:20~21:10",
   location: "킨텍스 제2전시장 8홀 (VIVID PLANET 27)",
  ticketLinks: [
